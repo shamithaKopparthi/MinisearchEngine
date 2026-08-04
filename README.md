@@ -1,115 +1,135 @@
-# 🔍 Mini Search Engine Project
+# 🔍 Mini Search Engine
 
-A lightweight yet powerful text-based search engine built using Python and Flask. It supports both **Keyword Search** and **Semantic Search** across `.txt` and `.pdf` files.
-
----
+A lightweight AI-powered search engine built with **Python** and **Flask** that supports both **keyword-based** and **semantic search** across `.txt` and `.pdf` documents.
 
 ## 🚀 Features
 
-- 🔤 **Keyword Search** using Trie data structure
-- 🧠 **Semantic Search** using Sentence Transformers
-- 📄 Upload `.pdf` files and index their contents
-- 📝 Auto-indexes `.txt` and `.pdf` files from a `/data` folder
-- 💡 Autocomplete suggestions for search queries
-- 🕓 Recent search history display
-- 🌙 Dark mode toggle (optional)
-- 📊 Displays file count and total word count
-- ⚡ Flask-based web UI (with `index.html` & `style.css`)
+- 🔤 Keyword Search using **Trie Data Structure**
+- 🧠 Semantic Search using **Sentence Transformers**
+- 📄 PDF Upload and Automatic Text Extraction
+- 📚 Automatic Indexing of `.txt` and `.pdf` files
+- 💡 Search Autocomplete Suggestions
+- 📝 Recent Search History
+- 📊 File Count & Word Count Statistics
+- 🌙 Dark Mode Support
+- ⚡ Responsive Flask Web Interface
 
 ---
 
-## 🗂️ Project Structure
+## 🛠️ Tech Stack
 
-MiniSearchEngineProject/
+| Category | Technologies |
+|----------|--------------|
+| Language | Python |
+| Backend | Flask |
+| Frontend | HTML, CSS |
+| AI | Sentence Transformers (all-MiniLM-L6-v2) |
+| PDF Processing | PyPDF2 |
+| Data Structure | Trie |
+
+---
+
+## 📂 Project Structure
+
+```
+MiniSearchEngine/
 │
-├── data/ # All .txt and .pdf files to be searched
+├── data/
+│   ├── article1.txt
+│   ├── article2.txt
+│   └── sample.pdf
+│
 ├── src/
-│ ├── app.py # Main Flask app
-│ ├── trie.py # Trie implementation for keyword search
-│ ├── semantic_engine.py # Semantic search using transformers
-│ ├── utils.py # Utility functions (highlighting, PDF extraction)
+│   ├── app.py
+│   ├── main.py
+│   ├── trie.py
+│   ├── semantic_engine.py
+│   └── utils.py
 │
 ├── templates/
-│ └── index.html # Frontend UI (HTML)
+│   └── index.html
+│
 ├── static/
-│ └── style.css # Styling for the UI
-├── requirements.txt # All required Python packages
-└── README.md # Project documentation
-
-yaml
-Copy
-Edit
+│   └── style.css
+│
+├── requirements.txt
+└── README.md
+```
 
 ---
 
-## 🛠️ Installation & Running Locally
+## ⚙️ Installation
 
-### 1. Clone the repository
+### Clone the repository
+
 ```bash
-git clone https://github.com/yourusername/MiniSearchEngineProject.git
-cd MiniSearchEngineProject
-2. Install required libraries
-bash
-Copy
-Edit
+git clone https://github.com/shamithaKopparthi/MinisearchEngine.git
+```
+
+```bash
+cd MinisearchEngine
+```
+
+### Install dependencies
+
+```bash
 pip install -r requirements.txt
-3. Run the Flask app
-bash
-Copy
-Edit
+```
+
+### Run the application
+
+```bash
 cd src
 python app.py
-Then open your browser and go to:
+```
+
+Open your browser and visit:
+
+```
 http://127.0.0.1:5000
+```
 
-📦 Requirements
-Your requirements.txt should include:
+---
 
-txt
-Copy
-Edit
-flask
-sentence-transformers
-PyPDF2
-📌 Usage
-🔍 Type a query and choose either:
+## 📌 How It Works
 
-Keyword Search (Exact word match)
+### 🔎 Keyword Search
 
-Semantic Search (AI-based meaning match)
+Uses a **Trie Data Structure** for fast exact-word lookup.
 
-📄 Upload PDFs to add to search index
+### 🧠 Semantic Search
 
-See matching documents with highlights
+Uses the **all-MiniLM-L6-v2 Sentence Transformer** to retrieve documents based on meaning rather than exact words.
 
-Review recent search history
+### 📄 PDF Support
 
-Stats like total files and word count shown at bottom
+Uploaded PDF files are automatically processed and indexed for searching.
 
-🌐 Deployment
-You can deploy this project on:
+---
 
-Render
+## ✨ Future Improvements
 
-PythonAnywhere
+- Voice Search
+- OCR Support for Scanned PDFs
+- Multi-language Search
+- Document Ranking
+- User Authentication
+- Search Analytics Dashboard
 
-Ask for deployment help if needed.
+---
 
-🧠 Tech Stack
-Frontend: HTML5, CSS3 (Flask templates)
+## 👩‍💻 Author
 
-Backend: Python 3, Flask
+**Shamitha Kopparthi**
 
-AI Model: all-MiniLM-L6-v2 from sentence-transformers
+B.Tech Computer Science Engineering
 
-📥 PDF Upload Support
-Uploaded .pdf files are extracted using PyPDF2 and automatically indexed for search.
+Interested in:
+- Artificial Intelligence
+- Full Stack Development
+- Data Structures & Algorithms
+- Startup Innovation
 
-👩‍💻 Created by
-Shamitha Kopparthi
-B.Tech in Computer Science
-Enthusiast in AI, Web Development, and Startup Innovation
+---
 
-pgsql
-Copy
-Edit
+⭐ If you found this project useful, consider giving it a **Star**.
