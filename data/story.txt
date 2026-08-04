@@ -1,0 +1,3 @@
+Once upon a time, a student wanted to build her own search engine.
+She learned about data structures, especially Trie, and wrote code in Python.
+Her engine could search through large files instantly by indexing words.

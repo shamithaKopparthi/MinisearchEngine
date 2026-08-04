@@ -1,0 +1,3 @@
+Machine Learning algorithms can learn from data without being explicitly programmed.
+Supervised, unsupervised, and reinforcement learning are the main types.
+Python is the most popular programming language for Machine Learning.

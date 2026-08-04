@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔍 Mini Search Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>🔍 Mini Search Engine</h1>
+
+  <form method="POST" action="/search">
+    <input type="text" name="query" placeholder="Type your search..." value="{{ query }}" required>
+    <button type="submit">🔍 Keyword Search</button>
+  </form>
+
+  <form method="POST" action="/semantic_search">
+    <input type="text" name="query" placeholder="Type your search..." value="{{ query }}" required>
+    <button type="submit">🧠 Semantic Search</button>
+  </form>
+
+  <form method="POST" action="/upload" enctype="multipart/form-data" class="upload-form">
+    <label>📄 Upload PDF:</label>
+    <input type="file" name="pdf_file" accept=".pdf">
+    <button type="submit">Upload</button>
+  </form>
+
+  {% if query %}
+    <h2>{{ search_type }} Results for "{{ query }}":</h2>
+  {% endif %}
+
+  {% if results %}
+    {% for filename, snippet in results %}
+      <div class="result">
+        <strong>{{ filename }}</strong><br>
+        <span>📎 {{ snippet|safe }}</span>
+      </div>
+    {% endfor %}
+  {% elif query %}
+    <p style="color: red;">❌ No results found for "{{ query }}"</p>
+  {% endif %}
+
+  <p class="footer">📁 Indexed Files: {{ stats.num_files }} |
+     🔤 Total Words: {{ stats.total_words }}</p>
+</body>
+</html>
